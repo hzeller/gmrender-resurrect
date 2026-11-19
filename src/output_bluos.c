@@ -54,6 +54,7 @@
 #define BLUOS_RETRY_DELAY    5    // seconds, while the player is unreachable.
 #define BLUOS_START_TIMEOUT  15   // seconds for our URI to start playing.
 #define BLUOS_END_MARGIN     2    // seconds before the end that count as end.
+#define BLUOS_ID3_HEADER     10   // bytes, size of an ID3v2 tag header.
 
 static gchar *host_ = NULL;
 static gint port_ = 11000;
@@ -116,6 +117,8 @@ static struct bluos_status status_ = { "stop", 0, 0, 0, 0, NULL };
 static struct timespec status_time_;  // when status_.secs was valid.
 static struct timespec command_time_; // when we last asked to play.
 static int command_gen_ = 0;          // incremented by every command.
+static char *checked_track_ = NULL;   // our_track_ audio_fraction_ is for.
+static double audio_fraction_ = 1;    // see get_audio_fraction().
 
 static output_transition_cb_t play_trans_callback_ = NULL;
 
@@ -192,6 +195,75 @@ static int bluos_play_url(const char *uri) {
 	if (clear_queue_)
 		bluos_command("/Clear", NULL);
 	return bluos_command("/Play?url=", uri);
+}
+
+// Like collect_response(), but gives up if the server sends more than the
+// ID3v2 tag header we asked for.
+static size_t collect_id3_header(char *data, size_t size, size_t nmemb,
+				 void *userdata) {
+	GString *header = (GString*) userdata;
+	g_string_append_len(header, data, size * nmemb);
+	return header->len <= BLUOS_ID3_HEADER ? size * nmemb : 0;
+}
+
+// The player computes the length of an MP3 file from its size, including
+// the ID3v2 tag at its start. With cover art in the tag, the length is
+// several seconds too long, and the end of the track looks like someone
+// stopping it. So we fetch the tag header from the server, to know which
+// part of the file is audio.
+// Returns that part, or 1 if unknown.
+static double get_audio_fraction(const char *uri) {
+	CURL *curl = curl_easy_init();
+	if (curl == NULL)
+		return 1;
+	GString *header = g_string_new(NULL);
+	GString *http_headers = g_string_new(NULL);
+	curl_easy_setopt(curl, CURLOPT_URL, uri);
+	curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
+	curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+	curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, (long) BLUOS_CMD_TIMEOUT);
+	curl_easy_setopt(curl, CURLOPT_TIMEOUT, (long) BLUOS_CMD_TIMEOUT);
+	curl_easy_setopt(curl, CURLOPT_RANGE, "0-9");
+	curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, collect_id3_header);
+	curl_easy_setopt(curl, CURLOPT_WRITEDATA, header);
+	curl_easy_setopt(curl, CURLOPT_HEADERFUNCTION, collect_response);
+	curl_easy_setopt(curl, CURLOPT_HEADERDATA, http_headers);
+
+	double fraction = 1;
+	long http_code = 0;
+	const unsigned char *h = (const unsigned char *) header->str;
+	if (curl_easy_perform(curl) == CURLE_OK
+	    && curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE,
+				 &http_code) == CURLE_OK
+	    && http_code == 206 && header->len == BLUOS_ID3_HEADER
+	    && memcmp(h, "ID3", 3) == 0
+	    && (h[6] | h[7] | h[8] | h[9]) < 0x80) {
+		// Tag size: four 7-bit bytes, then the header and footer.
+		const long tag_size = ((long) h[6] << 21 | h[7] << 14
+				       | h[8] << 7 | h[9])
+			+ BLUOS_ID3_HEADER
+			+ ((h[5] & 0x10) ? BLUOS_ID3_HEADER : 0);
+		// The file size is in "Content-Range: bytes 0-9/<size>".
+		long long file_size = 0;
+		const char *range = strcasestr(http_headers->str,
+					       "\ncontent-range:");
+		if (range != NULL) {
+			const char *slash = strchr(range, '/');
+			const char *end = strchr(range + 1, '\n');
+			if (slash != NULL && (end == NULL || slash < end))
+				file_size = atoll(slash + 1);
+		}
+		if (file_size > tag_size) {
+			fraction = (double) (file_size - tag_size) / file_size;
+			Log_info("bluos", "ID3 tag of %ld bytes in %lld: "
+				 "track length scaled by %.3f",
+				 tag_size, file_size, fraction);
+		}
+	}
+	g_string_free(header, TRUE);
+	g_string_free(http_headers, TRUE);
+	curl_easy_cleanup(curl);
+	return fraction;
 }
 
 // Returns a newly allocated copy of "uri", with the --bluosout-rewrite-from
@@ -276,14 +348,24 @@ static double seconds_since(const struct timespec *t) {
 	return (now.tv_sec - t->tv_sec) + (now.tv_nsec - t->tv_nsec) / 1e9;
 }
 
+// The length reported by the player, corrected for what is not audio in
+// the file (see get_audio_fraction()). Called with mutex_ held.
+static double track_length(void) {
+	if (checked_track_ != NULL && status_.track != NULL
+	    && strcmp(status_.track, checked_track_) == 0)
+		return status_.totlen * audio_fraction_;
+	return status_.totlen;
+}
+
 // The player only reports secs on state changes; in between, we
 // extrapolate. Called with mutex_ held.
 static double current_secs(void) {
+	const double length = track_length();
 	double secs = status_.secs;
 	if (is_playing(status_.state))
 		secs += seconds_since(&status_time_);
-	if (status_.totlen > 0 && secs > status_.totlen)
-		secs = status_.totlen;
+	if (length > 0 && secs > length)
+		secs = length;
 	return secs;
 }
 
@@ -450,7 +532,7 @@ static int output_bluos_get_position(gint64 *track_duration,
 		*track_duration = 0;
 		*track_pos = 0;
 	} else {
-		*track_duration = status_.totlen * 1e9;
+		*track_duration = track_length() * 1e9;
 		*track_pos = current_secs() * 1e9;
 	}
 	pthread_mutex_unlock(&mutex_);
@@ -510,7 +592,7 @@ static int is_end_of_track(double played, double totlen) {
 // Called with mutex_ held.
 static enum status_action update_status(struct bluos_status *status) {
 	const double played = current_secs();
-	const double totlen = status_.totlen;
+	const double totlen = track_length();
 	free(status_.track);
 	status_ = *status;
 	clock_gettime(CLOCK_MONOTONIC, &status_time_);
@@ -587,6 +669,22 @@ static void *thread_poll_status(void *userdata) {
 	char etag[64] = "";
 	int unreachable = 0;
 	for (;;) {
+		// Once for each uri we send, see get_audio_fraction().
+		pthread_mutex_lock(&mutex_);
+		char *track = NULL;
+		if (our_track_ != NULL && (checked_track_ == NULL
+		    || strcmp(our_track_, checked_track_) != 0))
+			track = strdup(our_track_);
+		pthread_mutex_unlock(&mutex_);
+		if (track != NULL) {
+			const double fraction = get_audio_fraction(track);
+			pthread_mutex_lock(&mutex_);
+			free(checked_track_);
+			checked_track_ = track;
+			audio_fraction_ = fraction;
+			pthread_mutex_unlock(&mutex_);
+		}
+
 		struct timespec start;
 		clock_gettime(CLOCK_MONOTONIC, &start);
 		char path[128];
