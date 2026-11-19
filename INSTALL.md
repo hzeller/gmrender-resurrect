@@ -141,6 +141,9 @@ This output is built if libcurl is found when running configure:
 
     sudo apt-get install libcurl4-openssl-dev
 
+GStreamer is not needed for this output: with `./configure --without-gstreamer`,
+only the BluOS output is built.
+
 Give the address of the player with `--bluosout-host`:
 
     gmediarender -f "Living Room" -o bluos --bluosout-host=192.168.1.20

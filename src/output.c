@@ -48,10 +48,10 @@
 static struct output_module *modules[] = {
 #ifdef HAVE_GST
 	&gstreamer_output,
-#else
+#elif !defined(HAVE_LIBCURL)
 	// this will be a runtime error, but there is not much point
 	// in waiting till then.
-#error "No output configured. You need to ./configure --with-gstreamer"
+#error "No output configured. You need to ./configure --with-gstreamer, or have libcurl for the BluOS output"
 #endif
 #ifdef HAVE_LIBCURL
 	&bluos_output,
