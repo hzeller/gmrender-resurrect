@@ -539,6 +539,16 @@ static void prepare_next_stream(GstElement *obj, gpointer userdata) {
 	}
 }
 
+// Playable if an installed GStreamer source element handles the URI's scheme.
+static int output_gstreamer_can_play_uri(const char *uri) {
+	if (!gst_uri_is_valid(uri))
+		return 0;
+	gchar *protocol = gst_uri_get_protocol(uri);
+	int supported = gst_uri_protocol_is_supported(GST_URI_SRC, protocol);
+	g_free(protocol);
+	return supported;
+}
+
 static int output_gstreamer_init(void)
 {
 	GstBus *bus;
@@ -670,4 +680,6 @@ struct output_module gstreamer_output = {
 	.set_volume  = output_gstreamer_set_volume,
 	.get_mute  = output_gstreamer_get_mute,
 	.set_mute  = output_gstreamer_set_mute,
+
+	.can_play_uri = output_gstreamer_can_play_uri,
 };

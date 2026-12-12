@@ -90,6 +90,13 @@ Filters take 3 forms. Multiple filters are separated by a comma.
 \(bu Removal filters will remove the supplied type from the supported list. e.g. -audio/x-flac
 
 e.g. To allow only audio, without FLAC but include FLV. --mime-filter audio,-audio/x-flac,+video/x-flv
+.TP
+.B \-\-representation \fI\<mime-type>\fP
+Asks the media server for this representation of an item, by HTTP content
+negotiation (an \fBAccept\fP header on the item's http:// URL). If the server
+offers it, \fBgmediarender\fP plays the URI the server answers with instead of
+the item; otherwise it plays the item as usual. May be given several times,
+optionally with a preference (;q=0.5). e.g. \-\-representation audio/x-snapcast-tcp
 .SS "Audio options:"
 .TP
 \fB\-\-gstout\-audiosink\fP \fI\<sink\>\fP

@@ -11,7 +11,8 @@ gmediarender_SOURCES = main.c git-version.h \
 	output.c output.h \
 	logging.h logging.c \
 	xmldoc.c xmldoc.h \
-	xmlescape.c xmlescape.h
+	xmlescape.c xmlescape.h \
+	representation.c representation.h
 
 if HAVE_GST
 gmediarender_SOURCES += \
@@ -41,13 +42,20 @@ TESTS = \
 	upnp_control_test \
 	upnp_transport_test \
 	upnp_renderer_test \
-	logging_test
+	logging_test \
+	representation_test
 
 check_PROGRAMS = $(TESTS)
 
 xmlescape_test_SOURCES = xmlescape_test.c test-helpers.h xmlescape.c xmlescape.h
 
 logging_test_SOURCES = logging_test.c test-helpers.h logging.c logging.h
+
+representation_test_SOURCES = \
+	representation_test.c test-helpers.h \
+	representation.c representation.h \
+	logging.c logging.h
+representation_test_LDADD = $(GLIB_LIBS)
 
 xmldoc_test_SOURCES = xmldoc_test.c test-helpers.h xmldoc.c xmldoc.h
 xmldoc_test_LDADD = $(LIBUPNP_LIBS)

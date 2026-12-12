@@ -141,6 +141,30 @@ you:
     -P, --pid-file                    File the process ID should be written to.
 
 
+### --representation
+
+    --representation <mime-type>      Ask the media server for this representation.
+
+A media server may offer an item in another form than its media file, for
+example as a live stream that several renderers play in sync, or as the same
+audio over another transport. It does so by ordinary HTTP content negotiation
+on the item's `http://` URL: gmediarender sends `HEAD` with an `Accept` header
+that lists the MIME types given with `--representation`; if the server answers
+with one of them as `Content-Type`, a `GET` returns a URI (the first line of
+the body), and gmediarender plays that URI instead of the item. The controller
+keeps seeing the item's URL.
+
+If the server answers with anything else, or the URI's scheme is one no
+installed GStreamer source handles, gmediarender plays the item as usual. A
+server that knows nothing about representations costs one small `HEAD` request
+per item. The option can be given several times, optionally with a preference
+(`;q=0.5`); wildcards are not allowed. Without it, nothing is asked.
+
+    gmediarender --representation audio/x-snapcast-tcp
+
+The request may block for up to 15 seconds while the server prepares what it
+offers.
+
 ### Misc options
 
     --logfile <logfile>               Write a logfile.

@@ -37,6 +37,7 @@
 
 #include "logging.h"
 #include "output_module.h"
+#include "representation.h"
 #ifdef HAVE_GST
 #include "output_gstreamer.h"
 #endif
@@ -149,14 +150,27 @@ int output_add_options(GOptionContext *ctx)
 	return 0;
 }
 
+static gboolean output_can_play(const char *uri) {
+	return output_module->can_play_uri == NULL
+		|| output_module->can_play_uri(uri);
+}
+
+// A representation the media server offers for uri replaces it
+// (representation.h); the transport keeps showing the controller's uri. The
+// next uri is resolved here too, when it is set, so that the gapless switch
+// later doesn't wait for the network.
 void output_set_uri(const char *uri, output_update_meta_cb_t meta_cb) {
 	if (output_module && output_module->set_uri) {
-		output_module->set_uri(uri, meta_cb);
+		char *other = representation_resolve(uri, output_can_play);
+		output_module->set_uri(other ? other : uri, meta_cb);
+		g_free(other);
 	}
 }
 void output_set_next_uri(const char *uri) {
 	if (output_module && output_module->set_next_uri) {
-		output_module->set_next_uri(uri);
+		char *other = representation_resolve(uri, output_can_play);
+		output_module->set_next_uri(other ? other : uri);
+		g_free(other);
 	}
 }
 
