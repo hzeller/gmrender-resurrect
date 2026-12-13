@@ -578,11 +578,13 @@ static int volume_decibel_to_level(float decibel) {
 	if (decibel < vol_min_db) return volume_range.min;
 	if (decibel > vol_max_db) return volume_range.max;
 	if (decibel < vol_mid_db) {
-		return (decibel - vol_min_db) * vol_mid_point / (vol_mid_db - vol_min_db);
+		// Rounded: a level's own decibel must give the level back, also
+		// after the round trip through the output's fraction.
+		return (decibel - vol_min_db) * vol_mid_point / (vol_mid_db - vol_min_db) + 0.5f;
 	}
 	else {
 		const int range = volume_range.max - vol_mid_point;
-		return (decibel - vol_mid_db) * range / (vol_max_db - vol_mid_db) + vol_mid_point;
+		return (decibel - vol_mid_db) * range / (vol_max_db - vol_mid_db) + vol_mid_point + 0.5f;
 	}
 }
 
