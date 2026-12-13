@@ -3,6 +3,9 @@
  * This file is part of GMediaRender.
  */
 
+#include <ixml.h>
+#include <stdlib.h>
+#include <string.h>
 #include <upnp.h>
 
 #include "test-helpers.h"

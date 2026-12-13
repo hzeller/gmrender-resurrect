@@ -24,6 +24,8 @@
 #ifndef _OUTPUT_MODULE_H
 #define _OUTPUT_MODULE_H
 
+#include <glib.h>
+
 #include "output.h"
 
 struct output_module {

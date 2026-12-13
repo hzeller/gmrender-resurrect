@@ -25,15 +25,17 @@
 #include "config.h"
 #endif
 
+#include <assert.h>
+#include <errno.h>
+#include <glib.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <unistd.h>
-#include <errno.h>
 #include <string.h>
-#include <limits.h>
-#include <assert.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <upnpconfig.h>
 
 #include <upnp.h>
 #include <upnptools.h>  // UpnpGetErrorMessage

@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <upnp.h>
+#include <upnpconfig.h>
 
 #include "test-helpers.h"
 #include "upnp_compat.h"

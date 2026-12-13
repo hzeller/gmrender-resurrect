@@ -3,6 +3,9 @@
  * This file is part of GMediaRender.
  */
 
+#include <stdlib.h>
+#include <string.h>
+
 #include "test-helpers.h"
 #include "xmldoc.h"
 

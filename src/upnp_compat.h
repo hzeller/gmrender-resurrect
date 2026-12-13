@@ -24,8 +24,9 @@
 #ifndef _UPNP_COMPAT_H
 #define _UPNP_COMPAT_H
 
-#include <upnp.h>
 #include <UpnpString.h>
+#include <upnp.h>
+#include <upnpconfig.h>
 
 #if UPNP_VERSION >= 11000
 #define UpnpAddVirtualDir(x) UpnpAddVirtualDir(x, NULL, NULL)

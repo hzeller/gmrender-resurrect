@@ -3,6 +3,8 @@
  * This file is part of GMediaRender.
  */
 
+#include <stdlib.h>
+
 #include "test-helpers.h"
 #include "xmlescape.h"
 

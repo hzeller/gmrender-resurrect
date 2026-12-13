@@ -1,5 +1,6 @@
 /* upnp_renderer_test.c - Unit tests for upnp_renderer.c */
 
+#include <glib.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

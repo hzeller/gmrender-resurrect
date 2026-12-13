@@ -25,14 +25,15 @@
 #include "config.h"
 #endif
 
+#include <assert.h>
+#include <errno.h>
+#include <glib.h>
+#include <ixml.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
-#include <errno.h>
-#include <stdarg.h>
-#include <assert.h>
 #include <string.h>
-#include <glib.h>
+#include <unistd.h>
 
 #include <sys/types.h>
 #include <sys/socket.h>

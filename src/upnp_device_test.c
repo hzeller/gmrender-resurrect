@@ -3,6 +3,7 @@
  * This file is part of GMediaRender.
  */
 
+#include <ixml.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>

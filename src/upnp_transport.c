@@ -42,6 +42,7 @@
 #include <pthread.h>
 
 #include "output.h"
+#include "song-meta-data.h"
 #include "upnp_service.h"
 #include "upnp_device.h"
 #include "variable-container.h"

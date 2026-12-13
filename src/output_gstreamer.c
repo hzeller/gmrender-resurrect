@@ -29,19 +29,21 @@
 #endif
 
 #include <assert.h>
+#include <glib.h>
 #include <gst/gst.h>
+#include <inttypes.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
 #include <unistd.h>
-#include <inttypes.h>
 
 #include "logging.h"
 #include "upnp_connmgr.h"
 #include "output_module.h"
 #include "output_gstreamer.h"
+#include "song-meta-data.h"
 
 static double buffer_duration = 0.0; /* Buffer disbled by default, see #182 */
 
