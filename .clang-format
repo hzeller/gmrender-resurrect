@@ -1,0 +1,28 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Indentation: tabs with 8-column stops (consistent with .editorconfig)
+UseTab: ForContinuationAndIndentation
+IndentWidth: 8
+TabWidth: 8
+ContinuationIndentWidth: 8
+
+# Preserve manual line breaks (tables, multi-line calls, XML strings).
+# 95% of existing lines are <= 79 columns; set to 80 or 90 if you want
+# clang-format to actively wrap/reflow lines.
+ColumnLimit: 0
+
+# Braces, pointers, and spacing
+BreakBeforeBraces: Attach
+PointerAlignment: Right
+Cpp11BracedListStyle: false
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AlignEscapedNewlines: DontAlign
+
+# Preserve existing include ordering and comment layout
+SortIncludes: Never
+AlignTrailingComments:
+  Kind: Leave
+ReflowComments: false
+...
