@@ -3,14 +3,16 @@ Language: Cpp
 BasedOnStyle: LLVM
 
 # Indentation: tabs with 8-column stops (consistent with .editorconfig)
+# (This is an inherited, kindof annoying style, maybe change
+# to 4 space later).
 UseTab: ForContinuationAndIndentation
 IndentWidth: 8
 TabWidth: 8
 ContinuationIndentWidth: 8
 
 # Preserve manual line breaks (tables, multi-line calls, XML strings).
-# 95% of existing lines are <= 79 columns; set to 80 or 90 if you want
-# clang-format to actively wrap/reflow lines.
+# Currently, 95% of existing lines are <= 79 columns
+# Might set to 80 or 90 later (probably after space decision)
 ColumnLimit: 0
 
 # Braces, pointers, and spacing
