@@ -454,7 +454,7 @@ static int get_media_info(struct action_event *event)
 	upnp_append_variable(event, TRANSPORT_VAR_NEXT_AV_URI, "NextURI");
 	upnp_append_variable(event, TRANSPORT_VAR_NEXT_AV_URI_META,
 			     "NextURIMetaData");
-	upnp_append_variable(event, TRANSPORT_VAR_REC_MEDIA, "PlayMedium");
+	upnp_append_variable(event, TRANSPORT_VAR_PLAY_MEDIUM, "PlayMedium");
 	upnp_append_variable(event, TRANSPORT_VAR_REC_MEDIUM, "RecordMedium");
 	upnp_append_variable(event, TRANSPORT_VAR_REC_MEDIUM_WR_STATUS,
 			     "WriteStatus");
