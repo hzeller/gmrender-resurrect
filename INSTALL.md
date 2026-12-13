@@ -39,6 +39,7 @@ Then configure and build
     ./autogen.sh
     ./configure
     make
+    make check
 
 You then can run gmrender directly from here if you want. The `-f` option
 provides the name under which the UPnP renderer advertises:
