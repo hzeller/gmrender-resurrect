@@ -24,8 +24,8 @@
 #ifndef _OUTPUT_H
 #define _OUTPUT_H
 
-#include <glib.h>
 #include "song-meta-data.h"
+#include <glib.h>
 
 // Feedback for the controlling part what is happening with the
 // output.

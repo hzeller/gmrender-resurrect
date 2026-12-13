@@ -25,8 +25,8 @@
 #include "config.h"
 #endif
 
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "xmlescape.h"
 

@@ -29,29 +29,29 @@
 #  define _GNU_SOURCE
 #endif
 
+#include <assert.h>
+#include <errno.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <errno.h>
-#include <stdarg.h>
-#include <assert.h>
 
-#include <sys/types.h>
-#include <sys/socket.h>
 #include <arpa/inet.h>
+#include <sys/socket.h>
+#include <sys/types.h>
 
-#include <upnp.h>
 #include <pthread.h>
+#include <upnp.h>
 
-#include "webserver.h"
-#include "upnp_service.h"
-#include "upnp_device.h"
 #include "upnp_connmgr.h"
 #include "upnp_control.h"
+#include "upnp_device.h"
+#include "upnp_service.h"
 #include "upnp_transport.h"
+#include "webserver.h"
 
-#include "upnp_renderer.h"
 #include "git-version.h"
+#include "upnp_renderer.h"
 
 static struct icon icon1 = {
         .width =        64,

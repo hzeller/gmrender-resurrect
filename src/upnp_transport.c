@@ -30,21 +30,21 @@
 #ifndef _GNU_SOURCE
 #  define _GNU_SOURCE
 #endif
+#include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <string.h>
-#include <assert.h>
+#include <unistd.h>
 
 #include <glib.h>
 
-#include <upnp.h>
 #include <pthread.h>
+#include <upnp.h>
 
 #include "output.h"
 #include "song-meta-data.h"
-#include "upnp_service.h"
 #include "upnp_device.h"
+#include "upnp_service.h"
 #include "variable-container.h"
 #include "xmlescape.h"
 

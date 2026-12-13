@@ -35,22 +35,22 @@
 #include <string.h>
 #include <unistd.h>
 
-#include <sys/types.h>
-#include <sys/socket.h>
 #include <arpa/inet.h>
+#include <sys/socket.h>
+#include <sys/types.h>
 
-#include <upnp.h>
 #include <pthread.h>
+#include <upnp.h>
 #include <upnptools.h>
 
 #include "logging.h"
 
-#include "xmlescape.h"
+#include "upnp_device.h"
+#include "upnp_service.h"
+#include "variable-container.h"
 #include "webserver.h"
 #include "xmldoc.h"
-#include "upnp_service.h"
-#include "upnp_device.h"
-#include "variable-container.h"
+#include "xmlescape.h"
 
 // Enable logging of action requests.
 //#define ENABLE_ACTION_LOGGING

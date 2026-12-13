@@ -40,10 +40,10 @@
 #include <unistd.h>
 
 #include "logging.h"
-#include "upnp_connmgr.h"
-#include "output_module.h"
 #include "output_gstreamer.h"
+#include "output_module.h"
 #include "song-meta-data.h"
+#include "upnp_connmgr.h"
 
 static double buffer_duration = 0.0; /* Buffer disbled by default, see #182 */
 

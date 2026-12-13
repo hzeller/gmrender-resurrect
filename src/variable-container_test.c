@@ -7,9 +7,9 @@
 #include <string.h>
 
 #include "test-helpers.h"
-#include "variable-container.h"
 #include "upnp_device.h"
 #include "upnp_service.h"
+#include "variable-container.h"
 
 /* Mock implementation of upnp_device_notify used by UPnPLastChangeCollector. */
 static struct {

@@ -37,13 +37,13 @@
 #include <unistd.h>
 #include <upnpconfig.h>
 
+#include <pthread.h>
 #include <upnp.h>
 #include <upnptools.h>  // UpnpGetErrorMessage
-#include <pthread.h>
 
 #include "logging.h"
-#include "webserver.h"
 #include "upnp_compat.h"
+#include "webserver.h"
 
 typedef struct {
 	off_t pos;

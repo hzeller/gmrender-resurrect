@@ -31,16 +31,16 @@
 #endif
 
 #include <assert.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdio.h>
 #include <ctype.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include "upnp_device.h"
 #include "upnp_service.h"
-#include "xmlescape.h"
 #include "xmldoc.h"
+#include "xmlescape.h"
 
 // -- VariableContainer
 struct cb_list {

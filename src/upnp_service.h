@@ -24,9 +24,9 @@
 #ifndef _UPNP_SERVICE_H
 #define _UPNP_SERVICE_H
 
-#include <upnp.h>
-#include <pthread.h>
 #include "upnp_compat.h"
+#include <pthread.h>
+#include <upnp.h>
 
 struct action;
 struct service;

@@ -37,9 +37,9 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "logging.h"
 #include "config.h"
 #include "git-version.h"
+#include "logging.h"
 
 static int log_fd = -1;
 static int enable_color = 0;

@@ -6,8 +6,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "test-helpers.h"
 #include "song-meta-data.h"
+#include "test-helpers.h"
 
 static void test_init_and_clear(void) {
 	struct SongMetaData meta;

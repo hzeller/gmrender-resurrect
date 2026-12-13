@@ -28,21 +28,21 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <string.h>
+#include <unistd.h>
 
-#include <upnp.h>
 #include <pthread.h>
+#include <upnp.h>
 
 // Can't include above upnp.h breaks stdbool?
-#include <stdbool.h>
 #include <glib.h>
+#include <stdbool.h>
 
 #include "upnp_connmgr.h"
 
 #include "logging.h"
-#include "upnp_service.h"
 #include "upnp_device.h"
+#include "upnp_service.h"
 #include "variable-container.h"
 
 #define CONNMGR_TYPE	"urn:schemas-upnp-org:service:ConnectionManager:1"

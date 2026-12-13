@@ -34,12 +34,12 @@
 #  include "config.h"
 #endif
 
-#include <string.h>
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-#include "xmlescape.h"
 #include "xmldoc.h"
+#include "xmlescape.h"
 
 static void replace_str(const char **dest, char *new_value) {
 	free((char*)*dest);

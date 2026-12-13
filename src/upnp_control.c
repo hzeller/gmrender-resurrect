@@ -31,22 +31,22 @@
 #  define _GNU_SOURCE         /* See feature_test_macros(7) */
 #endif
 #include <assert.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <unistd.h>
-#include <math.h>
 #include <string.h>
+#include <unistd.h>
 
-#include <upnp.h>
 #include <pthread.h>
+#include <upnp.h>
 
 #include "logging.h"
-#include "webserver.h"
-#include "upnp_service.h"
-#include "upnp_device.h"
 #include "output.h"
-#include "xmlescape.h"
+#include "upnp_device.h"
+#include "upnp_service.h"
 #include "variable-container.h"
+#include "webserver.h"
+#include "xmlescape.h"
 
 #define CONTROL_TYPE "urn:schemas-upnp-org:service:RenderingControl:1"
 

@@ -25,19 +25,19 @@
 #  include "config.h"
 #endif
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
+#include <assert.h>
 #include <errno.h>
 #include <stdarg.h>
-#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include <pthread.h>
 
-#include "xmldoc.h"
 #include "upnp_service.h"
 #include "variable-container.h"
+#include "xmldoc.h"
 
 static const char *param_datatype_names[] = {
         [DATATYPE_STRING] =     "string",

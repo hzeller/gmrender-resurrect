@@ -43,8 +43,8 @@
 # error "To have gmrender any useful, you need to have libupnp installed."
 #endif
 
-#include <upnp.h>
 #include <pthread.h>
+#include <upnp.h>
 
 // For version strings of upnp and gstreamer
 #include <upnpconfig.h>
@@ -55,12 +55,12 @@
 #include "git-version.h"
 #include "logging.h"
 #include "output.h"
-#include "upnp_service.h"
+#include "upnp_connmgr.h"
 #include "upnp_control.h"
 #include "upnp_device.h"
 #include "upnp_renderer.h"
+#include "upnp_service.h"
 #include "upnp_transport.h"
-#include "upnp_connmgr.h"
 
 static gboolean show_version = FALSE;
 static gboolean show_devicedesc = FALSE;
