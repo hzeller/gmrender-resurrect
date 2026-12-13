@@ -75,7 +75,7 @@ gboolean representation_add(const char *media_range, GError **error) {
 	char *entry = g_strstrip(g_strdup(media_range ? media_range : ""));
 	char **parts = g_strsplit(entry, ";", -1);
 	// g_strsplit() of "" has no parts at all.
-	char *type = parts[0] ? g_strstrip(parts[0]) : "";
+	const char *type = parts[0] ? g_strstrip(parts[0]) : "";
 	const char *slash = strchr(type, '/');
 	gboolean ok = slash != NULL
 		&& is_token(type, slash - type)
