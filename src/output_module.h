@@ -48,6 +48,11 @@ struct output_module {
 	int (*set_volume)(float);
 	int (*get_mute)(int *);
 	int (*set_mute)(int);
+
+	// Optional: can this output play uri (e.g. does it handle its scheme)?
+	// Asked before a representation offered by the media server replaces
+	// the controller's URL (representation.h). NULL: any URI is tried.
+	int (*can_play_uri)(const char *uri);
 };
 
 #endif

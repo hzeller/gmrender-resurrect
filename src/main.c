@@ -55,6 +55,7 @@
 #include "git-version.h"
 #include "logging.h"
 #include "output.h"
+#include "representation.h"
 #include "upnp_connmgr.h"
 #include "upnp_control.h"
 #include "upnp_device.h"
@@ -85,6 +86,15 @@ static const gchar *pid_file = NULL;
 static const gchar *log_file = NULL;
 static const gchar *mime_filter = NULL;
 
+// --representation, once per MIME type (representation.h).
+static gboolean add_representation(const gchar *option_name,
+				   const gchar *value, gpointer data,
+				   GError **error) {
+	(void)option_name;
+	(void)data;
+	return representation_add(value, error);
+}
+
 /* Generic GMediaRender options */
 static GOptionEntry option_entries[] = {
 	{ "version", 0, 0, G_OPTION_ARG_NONE, &show_version,
@@ -109,6 +119,10 @@ static GOptionEntry option_entries[] = {
 	{ "mime-filter", 0, 0, G_OPTION_ARG_STRING, &mime_filter,
 	  "Filter the supported media types. "
 		"e.g. Audio only: '--mime-filter audio'. Disable FLAC: '--mime-filter -audio/x-flac'.", NULL },
+	{ "representation", 0, 0, G_OPTION_ARG_CALLBACK, add_representation,
+	  "Ask the media server for this representation of an item (a MIME "
+		"type, optionally with ;q=); if it offers one, play the URI it "
+		"answers with instead of the item. Repeatable.", "MIME-TYPE" },
 	{ "logfile", 0, 0, G_OPTION_ARG_STRING, &log_file,
 	  "Debug log filename. Use 'stdout' or 'stderr' to log to console.", NULL },
 	{ "list-outputs", 0, 0, G_OPTION_ARG_NONE, &show_outputs,
@@ -259,6 +273,11 @@ int main(int argc, char **argv)
 	}
 
 	init_logging(log_file);
+	if (representation_accept_header() != NULL) {
+		Log_info("representation", "Asking media servers for "
+			 "representations: Accept: %s",
+			 representation_accept_header());
+	}
 
 	// Now we're going to start threads etc, which means we need
 	// to become a daemon before that.
