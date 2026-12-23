@@ -167,7 +167,7 @@ static int output_gstreamer_play(output_transition_cb_t callback) {
 }
 
 static int output_gstreamer_stop(void) {
-	if (gst_element_set_state(player_, GST_STATE_READY) ==
+	if (gst_element_set_state(player_, GST_STATE_NULL) ==
 	    GST_STATE_CHANGE_FAILURE) {
 		return -1;
 	} else {
@@ -335,8 +335,11 @@ static gboolean my_bus_callback(GstBus * bus, GstMessage * msg,
 			if (play_trans_callback_) {
 				play_trans_callback_(PLAY_STARTED_NEXT_STREAM);
 			}
-		} else if (play_trans_callback_) {
-			play_trans_callback_(PLAY_STOPPED);
+		} else {
+			output_gstreamer_stop();
+			if (play_trans_callback_) {
+				play_trans_callback_(PLAY_STOPPED);
+			}
 		}
 		break;
 
